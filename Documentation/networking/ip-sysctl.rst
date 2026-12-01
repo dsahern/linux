@@ -182,6 +182,30 @@ route/max_size - INTEGER
 	From linux kernel 6.3 onwards, this is deprecated for ipv6
 	as garbage collection manages cached route entries.
 
+	The number of dst entries is no longer limited by a global threshold
+	for either address family. Cached exceptions (PMTU, redirect) are
+	bounded per nexthop by a hash table with limited bucket depth, and
+	per-cpu routes by the number of nexthops.
+
+route/gc_thresh - INTEGER
+route/gc_min_interval - INTEGER
+route/gc_min_interval_ms - INTEGER
+route/gc_timeout - INTEGER
+route/gc_elasticity - INTEGER
+	Deprecated for ipv6. The dst_ops garbage collection handler that
+	used these settings has been removed, so they have no effect. They
+	are retained so existing scripts keep working; a write logs a
+	one-time warning. A read of gc_thresh now returns -1, as for ipv4.
+
+	Expired cached routes are still removed by the periodic FIB6
+	garbage collector, see route/gc_interval.
+
+route/gc_interval - INTEGER
+	Interval, in seconds, of the ipv6 FIB garbage collection timer that
+	removes expired routes and cached exceptions.
+
+	Default: 30
+
 neigh/default/gc_thresh1 - INTEGER
 	Minimum number of entries to keep.  Garbage collector will not
 	purge entries if there are fewer than this number.
